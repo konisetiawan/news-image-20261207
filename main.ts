@@ -1,13 +1,14 @@
-import { copyFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+// Bondi — Sharing Light, Monday 7 December 2026
+// The image is pre-rendered; this program only copies it into place.
+import { copyFile, mkdir } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const scriptDir = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const sourcePath = join(scriptDir, "entry.png");
-const targetPath = join(outputDir, "entry.png");
+const entryDir = dirname(fileURLToPath(import.meta.url));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const source = resolve(entryDir, "entry.png");
+const target = resolve(outDir, "entry.png");
 
-mkdirSync(outputDir, { recursive: true });
-copyFileSync(sourcePath, targetPath);
-
-console.log(`Copied entry.png to ${targetPath}`);
+await mkdir(outDir, { recursive: true });
+await copyFile(source, target);
+console.log("Copied pre-rendered entry.png into destination directory", outDir);
